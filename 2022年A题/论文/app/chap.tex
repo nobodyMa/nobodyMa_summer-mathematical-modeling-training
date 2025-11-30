@@ -1,0 +1,969 @@
+\ifx\allfiles\undefined
+\documentclass[11pt, a4paper,oneside, UTF8]{ctexbook} 
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amsmath}   % 数学公式
+\usepackage{graphicx}
+\setcounter{secnumdepth}{3}
+\allowdisplaybreaks % 允许公式跨页换行
+\newcommand{\pa}{\partial}
+\newcommand{\mathminus}{\!\!-\!\!} % 数学环境连字符
+\newcommand{\vsup}[1]{\raisebox{-0.1ex}{$\scriptstyle #1$}}
+\newcommand{\lsup}[1]{\raisebox{-0.85ex}{$\scriptstyle #1$}}
+
+
+\begin{document}
+\else
+\fi
+%  ↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓ 正文部分
+
+\begin{thebibliography}{5} 
+    \bibitem{ref1} 中国大学生在线.2022年全国大学生数学建模竞赛论文展示[EB/OL].    
+    % \bibitem{ref2} 马尔契夫. 理论力学[M]. 李俊峰, 译. 北京: 高等教育出版社, 2006.
+\end{thebibliography}
+
+\newpage
+\appendix 
+\chapter{支撑文件清单}
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|l|l|l|}
+    \hline
+    \textbf{文件夹名} & \textbf{文件名} & \textbf{含义} \\
+    \hline
+    数据 & result1-1.xlsx & 问题一第一问结果 \\
+     & result1-2.xlsx & 问题二第二问结果 \\
+     & result3.xlsx & 问题三结果 \\
+    \hline
+    代码 & question1\_1.mlx & 问题一第一问解析解求解 \\
+     & question1\_1\_steady.mlx & 问题一第一问稳态分析 \\
+     & question1\_egy.mlx & 问题一系统矩阵特征值求解 \\
+     & question1\_num.mlx & 问题一数值解求解\\
+     & question2\_1.mlx & 问题二第一问主函数 \\
+     & question2\_2.mlx & 问题二第二问小规模网格测试 \\
+     & question2\_2\_1.mlx & 问题二第二问主函数 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\chapter{说明}
+\section{波浪能装置的受力情况与原点位置选取无关}
+\label{app:11}
+考虑两个不同的坐标系 \( O \) 和 \( O' \)，其中 \( O' \) 相对于 \( O \) 在竖直方向上平移了一个常量 \( c \)。设浮子和振子在坐标系 \( O \) 中的位移分别为 \( z_f \) 和 \( z_v \)，则在坐标系 \( O' \) 中的位移为：
+\[
+z_f' = z_f + c, \quad z_v' = z_v + c.
+\]
+对应的速度和加速度分别为：
+\[
+\dot{z}_f' = \dot{z}_f, \quad \dot{z}_v' = \dot{z}_v, \quad \ddot{z}_f' = \ddot{z}_f, \quad \ddot{z}_v' = \ddot{z}_v.
+\]
+
+浮子和振子的受力主要由以下几部分组成：
+\begin{enumerate}
+    \item \textbf{垂荡激励力} \( f \cos \omega t \)：这是一个外力，与位移无关，因此在两个坐标系中相同。
+    \item \textbf{静水恢复力} \( -k_s z_f \)：在坐标系 \( O' \) 中为 \( -k_s z_f' = -k_s (z_f + c) \)，可以分解为 \( -k_s z_f - k_s c \)。其中 \( -k_s c \) 是一个常量力，可以通过重新定义平衡位置消除。
+    \item \textbf{垂荡兴波阻尼力} \( -\lambda_{w1} \dot{z}_f \)：仅与速度有关，而速度在坐标系平移下不变，因此该力在两个坐标系中相同。
+    \item \textbf{垂荡附加惯性力} \( -m_a \ddot{z}_f \)：仅与加速度有关，加速度在坐标系平移下不变，因此该力在两个坐标系中相同。
+    \item \textbf{弹簧弹力} \( -k_1 (z_v - z_f) \)：在坐标系 \( O' \) 中为 \( -k_1 (z_v' - z_f') = -k_1 (z_v - z_f) \)，与坐标系平移无关。
+    \item \textbf{阻尼力} \( -\lambda_1 (\dot{z}_v - \dot{z}_f) \)：在坐标系 \( O' \) 中为 \( -\lambda_1 (\dot{z}_v' - \dot{z}_f') = -\lambda_1 (\dot{z}_v - \dot{z}_f) \)，与坐标系平移无关。
+\end{enumerate}
+
+将上述受力代入动力学方程，可以发现其平移不变性：
+\[
+(m_f + m_a) \ddot{z}_f + \rho g S_c z_f + \lambda_{w1} \dot{z}_f - k_1 (z_v - z_f) - \lambda_1 (\dot{z}_v - \dot{z}_f) = f \cos \omega t,
+\]
+在坐标系 \( O' \) 中变为：
+\[
+(m_f + m_a) \ddot{z}_f' + \rho g S_c z_f' + \lambda_{w1} \dot{z}_f' - k_1 (z_v' - z_f') - \lambda_1 (\dot{z}_v' - \dot{z}_f') = f \cos \omega t + \rho g S_c c.
+\]
+其中 \( \rho g S_c c \) 是一个常量力，可以通过重新定义平衡位置或初始条件消除。因此，动力学方程的形式在坐标系平移下保持不变。
+
+由于所有受力项在坐标系平移下要么保持不变，要么仅增加一个常量力（可通过调整平衡位置消除），因此波浪能装置的受力与各自固定坐标系的原点位置无关。
+可以选择初始状态的平衡位置作为坐标系原点，从而简化问题的分析和求解。
+\newpage
+\chapter{计算结果}
+\section{问题一第一问浮子和振子位移解析解}\label{ans:1}
+浮子位移解析解 \(z_f(t)\):
+\begin{align*}
+    z_f(t)=&0.43518\,\cos \left(1.4005\,t-0.067849\right)+\mathrm{real}\left({\mathrm{e}}^{t\,
+    {\left(-2.8712-6.2472\,\mathrm{i}\right)}} \,{\left(-0.003205-0.0020209\,
+    \mathrm{i}\right)}\right)\\
+    &+\mathrm{real}\left({\mathrm{e}}^{t\,
+    {\left(-2.8712+6.2472\,\mathrm{i}\right)}} \,{\left(-0.003205+0.0020209\,
+    \mathrm{i}\right)}\right)\\
+    &+\mathrm{real}\left({\mathrm{e}}^{t\,
+    {\left(-0.043042-1.8809\,\mathrm{i}\right)}} \,{\left(-0.21388-0.014059\,
+    \mathrm{i}\right)}\right)\\
+    &+\mathrm{real}\left({\mathrm{e}}^{t\,
+    {\left(-0.043042+1.8809\,\mathrm{i}\right)}} \,{\left(-0.21388+0.014059\,
+    \mathrm{i}\right)}\right)
+\end{align*}
+
+振子位移解析解 \(z_v(t)\):
+\begin{align*}
+    z_v(t)=&\mathrm{real}\left({\mathrm{e}}^{t\,{\left(-2.8712-6.2472\,\mathrm{i}\right)}} \,
+    {\left(0.007893+0.0042039\,\mathrm{i}\right)}\right)
+    +\mathrm{real}\left({\mathrm{e}}^{t\,{\left(-2.8712+6.2472\,\mathrm{i}\right)}} 
+    \,{\left(0.007893-0.0042039\,\mathrm{i}\right)}\right)\\
+    &+\mathrm{real}\left({\mathrm{e}}^{t\,
+    {\left(-0.043042-1.8809\,\mathrm{i}\right)}} \,{\left(-0.23812-0.020866\,
+    \mathrm{i}\right)}\right)\\
+    &+\mathrm{real}\left({\mathrm{e}}^{t\,
+    {\left(-0.043042+1.8809\,\mathrm{i}\right)}} \,{\left(-0.23812+0.020866\,
+    \mathrm{i}\right)}\right)\\&+0.46188\,\cos \left(1.4005\,t-0.078603\right)
+\end{align*}
+\section{问题二第一问解析解需要的符号表达式}\label{ans:21}
+\(A_1,A_2,B_1,B_2\)的符号表达式
+\begin{align*}
+A_1 =& f ( k_1^2 m_a \omega^2 + k_1^2 m_f \omega^2 + k_1^2 m_v \omega^2 + \lambda_1^2 m_a \omega^4 + \lambda_1^2 m_f \omega^4 + \lambda_1^2 m_v \omega^4 
+\\&- S_c g k_1^2 \rho - k_1 m_a m_v \omega^4 - k_1 m_f m_v \omega^4 + \lambda_1 \lambda_{w1} m_v \omega^4 - S_c g \lambda_1^2 \omega^2 \rho + S_c g k_1 m_v \omega^2 \rho )\\
+\times (&S_c^2 g^2 k_1^2 \rho^2 - 2 S_c^2 g^2 k_1 m_v \omega^2 \rho^2 + S_c^2 g^2 \lambda_1^2 \omega^2 \rho^2 + S_c^2 g^2 m_v^2 \omega^4 \rho^2 - 2 S_c g k_1^2 m_a \omega^2 \rho - 2 S_c g k_1^2 m_f \omega^2 \rho 
+\\&- 2 S_c g k_1^2 m_v \omega^2 \rho + 4 S_c g k_1 m_a m_v \omega^4 \rho + 4 S_c g k_1 m_f m_v \omega^4 \rho + 2 S_c g k_1 m_v^2 \omega^4 \rho 
+\\&- 2 S_c g \lambda_1^2 m_a \omega^4 \rho - 2 S_c g \lambda_1^2 m_f \omega^4 \rho - 2 S_c g \lambda_1^2 m_v \omega^4 \rho - 2 S_c g m_a m_v^2 \omega^6 \rho 
+\\&- 2 S_c g m_f m_v^2 \omega^6 \rho + k_1^2 \lambda_{w1}^2 \omega^2 + k_1^2 m_a^2 \omega^4 
+\\&+ 2 k_1^2 m_a m_f \omega^4 + 2 k_1^2 m_a m_v \omega^4 + k_1^2 m_f^2 \omega^4 
+\\&+ 2 k_1^2 m_f m_v \omega^4 + k_1^2 m_v^2 \omega^4 - 2 k_1 \lambda_{w1}^2 m_v \omega^4 
+\\&- 2 k_1 m_a^2 m_v \omega^6 - 4 k_1 m_a m_f m_v \omega^6 - 2 k_1 m_a m_v^2 \omega^6 - 2 k_1 m_f^2 m_v \omega^6 
+\\&- 2 k_1 m_f m_v^2 \omega^6 + \lambda_1^2 \lambda_{w1}^2 \omega^4 + \lambda_1^2 m_a^2 \omega^6 
+\\&+ 2 \lambda_1^2 m_a m_f \omega^6 + 2 \lambda_1^2 m_a m_v \omega^6 + \lambda_1^2 m_f^2 \omega^6 
+\\&+ 2 \lambda_1^2 m_f m_v \omega^6 + \lambda_1^2 m_v^2 \omega^6 + 2 \lambda_1 \lambda_{w1} m_v^2 \omega^6 
+\\&+ \lambda_{w1}^2 m_v^2 \omega^6 + m_a^2 m_v^2 \omega^8 + 2 m_a m_f m_v^2 \omega^8 + m_f^2 m_v^2 \omega^8 )^{-1}\\
+%%
+A_2 =& f ( k_1^2 \lambda_{w1} \omega + \lambda_1^2 \lambda_{w1} \omega^3 - k_1 \lambda_{w1} m_v \omega^3 
+- \lambda_1 m_a m_v \omega^5 - \lambda_1 m_f m_v \omega^5 + S_c g \lambda_1 m_v \omega^3 \rho )\\
+\times (&S_c^2 g^2 k_1^2 \rho^2 - 2 S_c^2 g^2 k_1 m_v \omega^2 \rho^2 + S_c^2 g^2 \lambda_1^2 \omega^2 \rho^2 + S_c^2 g^2 m_v^2 \omega^4 \rho^2 
+\\&- 2 S_c g k_1^2 m_a \omega^2 \rho - 2 S_c g k_1^2 m_f \omega^2 \rho - 2 S_c g k_1^2 m_v \omega^2 \rho + 4 S_c g k_1 m_a m_v \omega^4 \rho 
+\\&+ 4 S_c g k_1 m_f m_v \omega^4 \rho + 2 S_c g k_1 m_v^2 \omega^4 \rho - 2 S_c g \lambda_1^2 m_a \omega^4 \rho - 2 S_c g \lambda_1^2 m_f \omega^4 \rho 
+\\&- 2 S_c g \lambda_1^2 m_v \omega^4 \rho - 2 S_c g m_a m_v^2 \omega^6 \rho - 2 S_c g m_f m_v^2 \omega^6 \rho + k_1^2 \lambda_{w1}^2 \omega^2 
+\\&+ k_1^2 m_a^2 \omega^4 + 2 k_1^2 m_a m_f \omega^4 + 2 k_1^2 m_a m_v \omega^4 + k_1^2 m_f^2 \omega^4 + 2 k_1^2 m_f m_v \omega^4 + k_1^2 m_v^2 \omega^4 
+\\&- 2 k_1 \lambda_{w1}^2 m_v \omega^4 - 2 k_1 m_a^2 m_v \omega^6 - 4 k_1 m_a m_f m_v \omega^6 - 2 k_1 m_a m_v^2 \omega^6 - 2 k_1 m_f^2 m_v \omega^6 
+\\&- 2 k_1 m_f m_v^2 \omega^6 + \lambda_1^2 \lambda_{w1}^2 \omega^4 + \lambda_1^2 m_a^2 \omega^6 + 2 \lambda_1^2 m_a m_f \omega^6 
+\\&+ 2 \lambda_1^2 m_a m_v \omega^6 + \lambda_1^2 m_f^2 \omega^6 + 2 \lambda_1^2 m_f m_v \omega^6 + \lambda_1^2 m_v^2 \omega^6 
+\\&+ 2 \lambda_1 \lambda_{w1} m_v^2 \omega^6 + \lambda_{w1}^2 m_v^2 \omega^6 + m_a^2 m_v^2 \omega^8 + 2 m_a m_f m_v^2 \omega^8 + m_f^2 m_v^2 \omega^8)^{-1}\\
+%%
+B_1 =& -f ( k_1^2 m_a \omega^2 + k_1^2 m_f \omega^2 + k_1^2 m_v \omega^2 - k_1 m_v^2 \omega^4 + \lambda_1^2 m_a \omega^4 + \lambda_1^2 m_f \omega^4 + \lambda_1^2 m_v \omega^4 
++ m_a m_v^2 \omega^6 \\&+ m_f m_v^2 \omega^6 - S_c g k_1^2 \rho - 2 k_1 m_a m_v \omega^4 - 2 k_1 m_f m_v \omega^4 
+- S_c g \lambda_1^2 \omega^2 \rho - S_c g m_v^2 \omega^4 \rho + 2 S_c g k_1 m_v \omega^2 \rho )\\
+\times(&S_c^2 g^2 k_1^2 \rho^2 - 2 S_c^2 g^2 k_1 m_v \omega^2 \rho^2 + S_c^2 g^2 \lambda_1^2 \omega^2 \rho^2 + S_c^2 g^2 m_v^2 \omega^4 \rho^2 
+\\&- 2 S_c g k_1^2 m_a \omega^2 \rho - 2 S_c g k_1^2 m_f \omega^2 \rho - 2 S_c g k_1^2 m_v \omega^2 \rho + 4 S_c g k_1 m_a m_v \omega^4 \rho 
+\\&+ 4 S_c g k_1 m_f m_v \omega^4 \rho + 2 S_c g k_1 m_v^2 \omega^4 \rho - 2 S_c g \lambda_1^2 m_a \omega^4 \rho - 2 S_c g \lambda_1^2 m_f \omega^4 \rho 
+\\&- 2 S_c g \lambda_1^2 m_v \omega^4 \rho - 2 S_c g m_a m_v^2 \omega^6 \rho - 2 S_c g m_f m_v^2 \omega^6 \rho + k_1^2 \lambda_{w1}^2 \omega^2 
+\\&+ k_1^2 m_a^2 \omega^4 + 2 k_1^2 m_a m_f \omega^4 + 2 k_1^2 m_a m_v \omega^4 + k_1^2 m_f^2 \omega^4 + 2 k_1^2 m_f m_v \omega^4 + k_1^2 m_v^2 \omega^4 
+\\&- 2 k_1 \lambda_{w1}^2 m_v \omega^4 - 2 k_1 m_a^2 m_v \omega^6 - 4 k_1 m_a m_f m_v \omega^6 - 2 k_1 m_a m_v^2 \omega^6 - 2 k_1 m_f^2 m_v \omega^6 
+\\&- 2 k_1 m_f m_v^2 \omega^6 + \lambda_1^2 \lambda_{w1}^2 \omega^4 + \lambda_1^2 m_a^2 \omega^6 + 2 \lambda_1^2 m_a m_f \omega^6 
+\\&+ 2 \lambda_1^2 m_a m_v \omega^6 + \lambda_1^2 m_f^2 \omega^6 + 2 \lambda_1^2 m_f m_v \omega^6 + \lambda_1^2 m_v^2 \omega^6 
+\\&+ 2 \lambda_1 \lambda_{w1} m_v^2 \omega^6 + \lambda_{w1}^2 m_v^2 \omega^6 + m_a^2 m_v^2 \omega^8 + 2 m_a m_f m_v^2 \omega^8 + m_f^2 m_v^2 \omega^8) \\
+%%
+B_2 =& f \omega ( \lambda_{w1} k_1^2 - 2 \lambda_{w1} k_1 m_v \omega^2 + \lambda_{w1} \lambda_1^2 \omega^2 + \lambda_1 m_v^2 \omega^4 + \lambda_{w1} m_v^2 \omega^4 )\\
+\times(&S_c^2 g^2 k_1^2 \rho^2 - 2 S_c^2 g^2 k_1 m_v \omega^2 \rho^2 + S_c^2 g^2 \lambda_1^2 \omega^2 \rho^2 + S_c^2 g^2 m_v^2 \omega^4 \rho^2 
+\\&- 2 S_c g k_1^2 m_a \omega^2 \rho - 2 S_c g k_1^2 m_f \omega^2 \rho - 2 S_c g k_1^2 m_v \omega^2 \rho + 4 S_c g k_1 m_a m_v \omega^4 \rho 
+\\&+ 4 S_c g k_1 m_f m_v \omega^4 \rho + 2 S_c g k_1 m_v^2 \omega^4 \rho - 2 S_c g \lambda_1^2 m_a \omega^4 \rho - 2 S_c g \lambda_1^2 m_f \omega^4 \rho 
+\\&- 2 S_c g \lambda_1^2 m_v \omega^4 \rho - 2 S_c g m_a m_v^2 \omega^6 \rho - 2 S_c g m_f m_v^2 \omega^6 \rho + k_1^2 \lambda_{w1}^2 \omega^2 
+\\&+ k_1^2 m_a^2 \omega^4 + 2 k_1^2 m_a m_f \omega^4 + 2 k_1^2 m_a m_v \omega^4 + k_1^2 m_f^2 \omega^4 + 2 k_1^2 m_f m_v \omega^4 + k_1^2 m_v^2 \omega^4 
+\\&- 2 k_1 \lambda_{w1}^2 m_v \omega^4 - 2 k_1 m_a^2 m_v \omega^6 - 4 k_1 m_a m_f m_v \omega^6 - 2 k_1 m_a m_v^2 \omega^6 - 2 k_1 m_f^2 m_v \omega^6 
+\\&- 2 k_1 m_f m_v^2 \omega^6 + \lambda_1^2 \lambda_{w1}^2 \omega^4 + \lambda_1^2 m_a^2 \omega^6 + 2 \lambda_1^2 m_a m_f \omega^6 
+\\&+ 2 \lambda_1^2 m_a m_v \omega^6 + \lambda_1^2 m_f^2 \omega^6 + 2 \lambda_1^2 m_f m_v \omega^6 + \lambda_1^2 m_v^2 \omega^6 
+\\&+ 2 \lambda_1 \lambda_{w1} m_v^2 \omega^6 + \lambda_{w1}^2 m_v^2 \omega^6 + m_a^2 m_v^2 \omega^8 + 2 m_a m_f m_v^2 \omega^8 + m_f^2 m_v^2 \omega^8)
+\end{align*}
+
+平均功率\(\bar{p}(\lambda_1)\)的解析表达式：
+\begin{align*}
+    \bar{p}(\lambda_1)=&16136536939795075436294466556191444698510128849231224332856852480000000000\,\lambda _{1}\\
+    \times(&453050680066867460555379037359302128974725028621811475860684800000000\,\lambda _{1}
+    \\&-7849855961302209698780324340427761011131826904355309284674286649344000000000\,\pi 
+    \\&-7908096581667871621371764916963461694718115158425600000000000000000\,\pi \,\lambda _{1}^2
+    \\&+904357047310917315960422141942877998075934393347747086336000000000000000000\,\pi ^2
+    \\&+16339031878358652671816310008163572786572441093992268184940900000000\,\lambda _{1}^2
+    \\&+956957031845572170792850521621746260377600000000000000000000000000\,\lambda _{1}^2\,\pi ^2
+    \\&+17035505217008518458091330213247141393633386308740080513938539557066686843969)^{-1}
+\end{align*}
+
+\section{问题二第二问小规模网格测试的局部最优点的初末位置}\label{ans:22}
+\begin{longtable}{rrrrrr}
+\caption{优化结果参数变化表} \\
+\toprule
+初始$\lambda_2$ & 初始$\alpha$ & 优化$\lambda_2$ & 优化$\alpha$ & $\lambda_2$变化 & $\alpha$变化 \\
+\midrule
+\endfirsthead
+
+\multicolumn{6}{c}%
+{{\bfseries 续表}} \\
+\toprule
+初始$\lambda_2$ & 初始$\alpha$ & 优化$\lambda_2$ & 优化$\alpha$ & $\lambda_2$变化 & $\alpha$变化 \\
+\midrule
+\endhead
+
+\bottomrule
+\endfoot
+
+0.00 & 0.00 & 4.33 & 0.11 & +4.33 & +0.11 \\
+0.00 & 0.25 & 8.51 & 0.06 & +8.51 & -0.19 \\
+0.00 & 0.50 & 69.95 & 0.00 & +69.95 & -0.50 \\
+0.00 & 0.75 & 4.44 & 0.52 & +4.44 & -0.23 \\
+0.00 & 1.00 & 437.28 & 0.00 & +437.28 & -1.00 \\
+5263.16 & 0.00 & 23071.21 & 0.00 & +17808.05 & +0.00 \\
+5263.16 & 0.25 & 40278.19 & 0.03 & +35015.03 & -0.22 \\
+5263.16 & 0.50 & 40826.18 & 0.03 & +35563.02 & -0.47 \\
+5263.16 & 0.75 & 42608.62 & 0.03 & +37345.46 & -0.72 \\
+5263.16 & 1.00 & 38200.12 & 0.00 & +32936.96 & -1.00 \\
+10526.32 & 0.00 & 38575.14 & 0.00 & +28048.83 & +0.00 \\
+10526.32 & 0.25 & 10526.25 & 0.00 & -0.07 & -0.25 \\
+10526.32 & 0.50 & 38085.47 & 0.00 & +27559.15 & -0.50 \\
+10526.32 & 0.75 & 85924.39 & 0.35 & +75398.08 & -0.40 \\
+10526.32 & 1.00 & 38199.86 & 0.00 & +27673.55 & -1.00 \\
+15789.47 & 0.00 & 38193.59 & 0.01 & +22404.11 & +0.01 \\
+15789.47 & 0.25 & 17579.28 & 0.00 & +1789.80 & -0.25 \\
+15789.47 & 0.50 & 15712.88 & 0.47 & -76.59 & -0.03 \\
+15789.47 & 0.75 & 40198.82 & 0.00 & +24409.35 & -0.75 \\
+15789.47 & 1.00 & 15546.34 & 0.53 & -243.13 & -0.47 \\
+21052.63 & 0.00 & 21100.78 & 0.00 & +48.15 & +0.00 \\
+21052.63 & 0.25 & 70081.13 & 0.25 & +49028.50 & +0.00 \\
+21052.63 & 0.50 & 21055.10 & 0.00 & +2.47 & -0.50 \\
+21052.63 & 0.75 & 21052.63 & 0.75 & -0.00 & +0.00 \\
+21052.63 & 1.00 & 21054.73 & 0.00 & +2.10 & -1.00 \\
+26315.79 & 0.00 & 38279.32 & 0.00 & +11963.53 & +0.00 \\
+26315.79 & 0.25 & 24722.40 & 0.19 & -1593.39 & -0.06 \\
+26315.79 & 0.50 & 37327.33 & 0.00 & +11011.55 & -0.50 \\
+26315.79 & 0.75 & 38199.87 & 0.00 & +11884.08 & -0.75 \\
+26315.79 & 1.00 & 38188.47 & 0.00 & +11872.68 & -1.00 \\
+31578.95 & 0.00 & 37587.60 & 0.00 & +6008.65 & +0.00 \\
+31578.95 & 0.25 & 54670.02 & 0.14 & +23091.07 & -0.11 \\
+31578.95 & 0.50 & 31570.81 & 0.50 & -8.14 & +0.00 \\
+31578.95 & 0.75 & 37451.87 & 0.00 & +5872.92 & -0.75 \\
+31578.95 & 1.00 & 31578.95 & 0.55 & -0.00 & -0.45 \\
+36842.11 & 0.00 & 38075.78 & 0.01 & +1233.67 & +0.01 \\
+36842.11 & 0.25 & 36937.58 & 0.25 & +95.47 & -0.00 \\
+36842.11 & 0.50 & 48561.99 & 0.10 & +11719.88 & -0.40 \\
+36842.11 & 0.75 & 38135.99 & 0.00 & +1293.88 & -0.75 \\
+36842.11 & 1.00 & 36916.94 & 0.00 & +74.83 & -1.00 \\
+42105.26 & 0.00 & 41371.42 & 0.03 & -733.84 & +0.03 \\
+42105.26 & 0.25 & 42305.89 & 0.11 & +200.62 & -0.14 \\
+42105.26 & 0.50 & 43774.63 & 0.46 & +1669.36 & -0.04 \\
+42105.26 & 0.75 & 42409.14 & 0.05 & +303.88 & -0.70 \\
+42105.26 & 1.00 & 43418.63 & 0.06 & +1313.37 & -0.94 \\
+47368.42 & 0.00 & 47368.42 & 0.45 & -0.00 & +0.45 \\
+47368.42 & 0.25 & 46838.59 & 0.01 & -529.83 & -0.24 \\
+47368.42 & 0.50 & 40682.85 & 0.10 & -6685.57 & -0.40 \\
+47368.42 & 0.75 & 47368.42 & 0.75 & -0.00 & +0.00 \\
+47368.42 & 1.00 & 51026.52 & 0.15 & +3658.09 & -0.85 \\
+52631.58 & 0.00 & 68504.09 & 0.25 & +15872.52 & +0.25 \\
+52631.58 & 0.25 & 52443.04 & 0.15 & -188.54 & -0.10 \\
+52631.58 & 0.50 & 52580.96 & 0.00 & -50.62 & -0.50 \\
+52631.58 & 0.75 & 52447.08 & 0.16 & -184.50 & -0.59 \\
+52631.58 & 1.00 & 52631.58 & 0.55 & -0.00 & -0.45 \\
+57894.74 & 0.00 & 57894.74 & 0.45 & -0.00 & +0.45 \\
+57894.74 & 0.25 & 57886.25 & 0.13 & -8.49 & -0.12 \\
+57894.74 & 0.50 & 54588.12 & 0.00 & -3306.62 & -0.50 \\
+57894.74 & 0.75 & 50719.56 & 0.48 & -7175.18 & -0.27 \\
+57894.74 & 1.00 & 38055.26 & 0.01 & -19839.48 & -0.99 \\
+63157.89 & 0.00 & 63139.89 & 0.22 & -18.01 & +0.22 \\
+63157.89 & 0.25 & 63158.30 & 0.25 & +0.40 & +0.00 \\
+63157.89 & 0.50 & 39131.94 & 0.02 & -24025.96 & -0.48 \\
+63157.89 & 0.75 & 63172.10 & 0.01 & +14.20 & -0.74 \\
+63157.89 & 1.00 & 59877.37 & 0.21 & -3280.53 & -0.79 \\
+68421.05 & 0.00 & 81572.39 & 0.33 & +13151.34 & +0.33 \\
+68421.05 & 0.25 & 68421.05 & 0.25 & -0.00 & -0.00 \\
+68421.05 & 0.50 & 68421.25 & 0.26 & +0.20 & -0.24 \\
+68421.05 & 0.75 & 68784.24 & 0.75 & +363.19 & +0.00 \\
+68421.05 & 1.00 & 68417.91 & 0.55 & -3.14 & -0.45 \\
+73684.21 & 0.00 & 73684.21 & 0.45 & -0.00 & +0.45 \\
+73684.21 & 0.25 & 73684.21 & 0.25 & -0.00 & -0.00 \\
+73684.21 & 0.50 & 76297.72 & 0.30 & +2613.51 & -0.20 \\
+73684.21 & 0.75 & 72984.98 & 0.68 & -699.23 & -0.07 \\
+73684.21 & 1.00 & 71716.25 & 0.25 & -1967.96 & -0.75 \\
+78947.37 & 0.00 & 75604.67 & 0.32 & -3342.70 & +0.32 \\
+78947.37 & 0.25 & 78305.95 & 0.30 & -641.42 & +0.05 \\
+78947.37 & 0.50 & 78947.37 & 0.50 & +0.00 & +0.00 \\
+78947.37 & 0.75 & 78947.37 & 0.75 & +0.00 & +0.00 \\
+78947.37 & 1.00 & 72073.16 & 0.27 & -6874.21 & -0.73 \\
+84210.53 & 0.00 & 84132.99 & 0.34 & -77.53 & +0.34 \\
+84210.53 & 0.25 & 88139.23 & 0.34 & +3928.70 & +0.09 \\
+84210.53 & 0.50 & 84248.58 & 0.25 & +38.05 & -0.25 \\
+84210.53 & 0.75 & 84210.53 & 0.75 & +0.00 & +0.00 \\
+84210.53 & 1.00 & 82455.37 & 0.37 & -1755.16 & -0.63 \\
+89473.68 & 0.00 & 89473.68 & 0.45 & -0.00 & +0.45 \\
+89473.68 & 0.25 & 89473.68 & 0.25 & +0.00 & -0.00 \\
+89473.68 & 0.50 & 63393.25 & 0.21 & -26080.43 & -0.29 \\
+89473.68 & 0.75 & 89719.69 & 0.39 & +246.00 & -0.36 \\
+89473.68 & 1.00 & 88808.72 & 0.52 & -664.96 & -0.48 \\
+94736.84 & 0.00 & 97017.26 & 0.38 & +2280.41 & +0.38 \\
+94736.84 & 0.25 & 94736.84 & 0.25 & -0.00 & -0.00 \\
+94736.84 & 0.50 & 94736.84 & 0.50 & -0.00 & +0.00 \\
+94736.84 & 0.75 & 94736.46 & 0.39 & -0.38 & -0.36 \\
+94736.84 & 1.00 & 94879.59 & 0.55 & +142.75 & -0.45 \\
+100000.00 & 0.00 & 99750.19 & 0.39 & -249.81 & +0.39 \\
+100000.00 & 0.25 & 99999.01 & 0.25 & -0.99 & -0.00 \\
+100000.00 & 0.50 & 99965.93 & 0.38 & -34.07 & -0.12 \\
+100000.00 & 0.75 & 99873.85 & 0.38 & -126.15 & -0.37 \\
+100000.00 & 1.00 & 99999.01 & 0.55 & -0.99 & -0.45 \\
+\end{longtable}
+
+
+
+
+
+\newpage
+\chapter{程序}
+
+\begin{lstlisting}[caption={question1\_egv},label={code:11}]
+clear; clc;
+% 参数定义
+m_f = 4866; m_a = 1335.535; m_v = 2433;
+k_1 = 80000; lambda_w1 = 656.3616; lambda_1 = 10000; lambda_2 = 10000;
+rho = 1025; g = 9.8; r_f = 1; Sc = pi * r_f^2;
+
+%% 构造第一问 ODE 的系统矩阵A
+A = [0, 1, 0, 0;
+    -(rho*g*Sc + k_1)/(m_f + m_a), -(lambda_w1 + lambda_1)/(m_f + m_a), k_1/(m_f + m_a), lambda_1/(m_f + m_a);
+    0, 0, 0, 1;
+    k_1/m_v, lambda_1/m_v, -k_1/m_v, -lambda_1/m_v];
+
+% 计算特征值
+eigenvalues = eig(A);
+disp('特征值：');
+disp(eigenvalues);
+
+%% 定义第二问 ODE 函数
+coupled_ode = @(t, x) [
+    x(2);  % dz_f/dt = v_f
+    (-rho * g * Sc * x(1) - lambda_w1 * x(2) + ...
+     k_1 * sqrt(max(abs(x(3) - x(1)), 1e-6)) * sign(x(3) - x(1)) + ...  % 避免 sqrt(0)
+     lambda_2 * (x(4) - x(2)) + f * cos(omega * t)) / (m_f + m_a);  % dv_f/dt
+    x(4);  % dz_v/dt = v_v
+    (-k_1 * sqrt(max(abs(x(3) - x(1)), 1e-6)) * sign(x(3) - x(1)) - ...  % 避免 sqrt(0)
+     lambda_2 * (x(4) - x(2))) / m_v  % dv_v/dt
+];
+
+% 计算 Jacobian（使用线性化近似）
+c_eff = lambda_2 *sqrt(1e-6);  
+J_numeric = [
+    0, 1, 0, 0;
+    (-rho * g * Sc - k_1)/(m_f + m_a), (-lambda_w1 - c_eff)/(m_f + m_a), k_1/(m_f + m_a), c_eff/(m_f + m_a);
+    0, 0, 0, 1;
+    k_1/m_v, c_eff/m_v, -k_1/m_v, -c_eff/m_v
+];
+
+% 计算特征值
+eigenvalues = eig(J_numeric);
+
+% 刚性比 = max(|Re(λ)|) / min(|Re(λ)|)
+real_parts = real(eigenvalues);
+max_real = max(abs(real_parts));
+min_real = min(abs(real_parts(real_parts ~= 0))); % 避免除以 0
+stiffness_ratio = max_real / min_real;
+
+% 输出结果
+disp('Jacobian 矩阵特征值:');
+disp(eigenvalues);
+disp(['刚性比 = ', num2str(stiffness_ratio)]);
+\end{lstlisting}
+
+\begin{lstlisting}[caption={question1\_1},label={code:12}]
+clear; clc; close all;
+
+%% 参数定义
+% 基本参数
+m_f = 4866;     
+m_v = 2433;  
+k1 = 80000;      
+lambda_w1 = 656.3616; 
+lambda_1 = 10000;     
+
+% 波浪参数（来自表格）
+omega = 1.4005;    
+m_a = 1335.535;  
+f = 6250;      
+
+% 流体静力参数
+rho = 1025;      
+g = 9.8;           
+r_f = 1;           
+Sc = pi * r_f^2;  
+rho_g_Sc = rho * g * Sc; 
+
+%% 矩阵构建
+M = [m_f + m_a, 0; 
+     0, m_v];
+C = [lambda_w1 + lambda_1, -lambda_1;
+     -lambda_1, lambda_1];
+K = [rho_g_Sc + k1, -k1;
+     -k1, k1];
+F = [f; 0];
+
+% 计算第一问的矩阵元素
+a11 = - (m_f + m_a) * omega^2 + rho * g * Sc + k1;
+a12 = -k1; a13 = (lambda_w1 + lambda_1) * omega; a14 = -lambda_1 * omega;
+a21 = - (lambda_w1 + lambda_1) * omega; a22 = lambda_1 * omega;
+a23 = a11; a24 = a12;
+a31 = -k1; a32 = -m_v * omega^2 + k1; a33 = -lambda_1 * omega; a34 = lambda_1 * omega;
+a41 = lambda_1 * omega; a42 = -lambda_1 * omega; a43 = -k1; a44 = -m_v * omega^2 + k1;
+
+% 构建矩阵和求解
+A_mat = [a11, a12, a13, a14; a21, a22, a23, a24;
+            a31, a32, a33, a34; a41, a42, a43, a44];
+F_vector = [f; 0; 0; 0];
+solution = A_mat \ F_vector;
+A1 = solution(1); B1 = solution(2); A2 = solution(3); B2 = solution(4);
+syms t;
+% 特解
+z_f_particular = A1 * cos(omega * t) + A2 * sin(omega * t);
+z_v_particular = B1 * cos(omega * t) + B2 * sin(omega * t);
+
+disp('特解 z_f_particular:');
+disp(z_f_particular);
+disp('特解 z_v_particular:');
+disp(z_v_particular);
+fprintf('A1: %.6f ,A2: %.6f ,B1: %.6f ,B2:%.6f\n', A1,A2,B1,B2);
+
+%% 1. 计算特解（频域解析解）
+% 计算动力矩阵
+D = -omega^2*M + 1i*omega*C + K;
+
+% 计算复振幅
+Z_amp = D \ F;
+
+% 提取结果
+z_f_amp = abs(Z_amp(1));      % 浮子位移振幅 (m)
+z_f_phase = angle(Z_amp(1));  % 浮子位移相位 (rad)
+z_v_amp = abs(Z_amp(2));      % 振子位移振幅 (m)
+z_v_phase = angle(Z_amp(2));  % 振子位移相位 (rad)
+
+% 特解函数
+z_fp = @(t) z_f_amp * cos(omega*t + z_f_phase);
+z_vp = @(t) z_v_amp * cos(omega*t + z_v_phase);
+
+fprintf('特解计算结果:\n');
+fprintf('浮子振幅: %.6f m, 相位: %.6f rad\n', z_f_amp, z_f_phase);
+fprintf('振子振幅: %.6f m, 相位: %.6f rad\n\n', z_v_amp, z_v_phase);
+
+%% 2. 计算齐次解（特征分析）
+% 求解特征方程: (s^2*M + s*C + K)u = 0
+
+A_matrix = [zeros(2), eye(2); -M\K, -M\C];
+[V, D] = eig(A_matrix);
+s = diag(D); 
+% 特征向量 (仅位移部分)
+u = V(1:2, :);
+
+% 显示特征根
+fprintf('特征根:\n');
+disp(s);
+
+%% 3. 计算齐次解系数 (满足初始条件)
+% 初始条件: t=0 时位移和速度均为0
+t0 = 0;
+
+% 齐次解在 t=0 时的值
+Zh0 = u;
+dZh0 = u * diag(s); % 导数 = u * s * e^{st}
+
+% 特解在 t=0 时的值
+Zp0 = [z_fp(t0); z_vp(t0)];
+dZp0 = [-omega * z_f_amp * sin(omega*t0 + z_f_phase);
+        -omega * z_v_amp * sin(omega*t0 + z_v_phase)];
+
+% 构建方程组: [Zh0; dZh0] * C = -[Zp0; dZp0]
+A_mat = [Zh0; dZh0];
+b_vec = -[Zp0; dZp0];
+
+% 求解系数
+C_coeff = A_mat \ b_vec;
+
+fprintf('齐次解系数:\n');
+disp(C_coeff);
+
+%% 4. 完整解析解函数
+z_analytical = @(t) real(u(:,1)*C_coeff(1)*exp(s(1)*t)) + ...
+                     real(u(:,2)*C_coeff(2)*exp(s(2)*t)) + ...
+                     real(u(:,3)*C_coeff(3)*exp(s(3)*t)) + ...
+                     real(u(:,4)*C_coeff(4)*exp(s(4)*t)) + ...
+                     [z_fp(t); z_vp(t)];
+
+%% 5. 数值解 (ode45)
+% 设置仿真参数
+tspan = [0, 300];    % 仿真时间 [s]
+initial_conditions = [0; 0; 0; 0]; % [z_f; dz_f/dt; z_v; dz_v/dt]
+
+% 求解ODE
+[t_num, Z_num] = ode45(@(t,y) [
+                      y(2); 
+                      (f*cos(omega*t) - rho*g*Sc*y(1) - lambda_w1*y(2) + ...
+                       k1*(y(3)-y(1)) + lambda_1*(y(4)-y(2))) / (m_f + m_a);
+                      y(4);
+                      (-k1*(y(3)-y(1)) - lambda_1*(y(4)-y(2))) / m_v], ...
+                      [0 250], [0;0;0;0]);
+
+%% 6. 结果可视化
+% 计算解析解
+t_plot = linspace(0, 250, 10000)';
+Z_analytical = arrayfun(@(t) z_analytical(t), t_plot, 'UniformOutput', false);
+Z_analytical = cell2mat(Z_analytical');
+z_f_anal = Z_analytical(1,:)';
+z_v_anal = Z_analytical(2,:)';
+
+% 绘制浮子位移响应
+figure;
+subplot(2,1,1);
+plot(t_num, Z_num(:,1), 'b-', 'LineWidth', 1.5, 'DisplayName', '数值解');
+hold on;
+plot(t_plot, z_f_anal, 'r--', 'LineWidth', 1.5, 'DisplayName', '解析解');
+title('浮子位移数值解与解析解', 'FontSize', 14);
+xlabel('时间 (s)', 'FontSize', 12);
+ylabel('位移 (m)', 'FontSize', 12);
+legend('Location', 'best');
+grid on;
+xlim([0, 250]);
+
+% 绘制振子位移响应
+subplot(2,1,2);
+plot(t_num, Z_num(:,3), 'b-', 'LineWidth', 1.5, 'DisplayName', '数值解');
+hold on;
+plot(t_plot, z_v_anal, 'r--', 'LineWidth', 1.5, 'DisplayName', '解析解');
+title('振子位移数值解与解析解', 'FontSize', 14);
+xlabel('时间 (s)', 'FontSize', 12);
+ylabel('位移 (m)', 'FontSize', 12);
+legend('Location', 'best');
+grid on;
+xlim([0, 250]);
+\end{lstlisting}
+
+\begin{lstlisting}[caption={question1\_num},label={code:13}]
+clear; clc; close all;
+% 参数定义
+p = struct('m_f',4866, 'm_v',2433, 'm_a',1335.535, 'k1',80000, 'lambda_w1',656.3616, ...
+           'lambda_1',10000,'lambda_2',10000, 'rho',1025, 'g',9.8, 'r_f',1, 'f',6250, 'omega',1.4005);
+p.Sc = pi * p.r_f^2;
+
+% % 求解1—1的ODE
+% [t,Y] = ode45(@(t,y) [
+%                       y(2); 
+%                       (p.f*cos(p.omega*t) - p.rho*p.g*p.Sc*y(1) - p.lambda_w1*y(2) + ...
+%                        p.k1*(y(3)-y(1)) + p.lambda_1*(y(4)-y(2))) / (p.m_f + p.m_a);
+%                       y(4);
+%                       (-p.k1*(y(3)-y(1)) - p.lambda_1*(y(4)-y(2))) / p.m_v], ...
+%                       [0 250], [0;0;0;0]);
+
+% 求解1-2的ODE
+[t,Y] = ode45(@(t, y) [
+    y(2);  
+    (p.f * cos(p.omega * t) - p.rho * p.g * p.Sc * y(1) - p.lambda_w1 * y(2) ...
+     + p.k1 *(y(4) - y(2))* sqrt(abs(y(4) - y(2)))  + p.lambda_2 * (y(4) - y(2))) / (p.m_f + p.m_a);
+    y(4);  
+    (-p.k1 *(y(4) - y(2))* sqrt(abs(y(4) - y(2))) - p.lambda_2 * (y(4) - y(2))) / p.m_v],...
+    [0 250], [0;0;0;0]);
+
+z_f = Y(:, 1);dz_f = Y(:, 2);z_v = Y(:, 3);dz_v = Y(:, 4);
+
+% 绘制结果
+    figure;
+    subplot(2, 2, 1);
+    plot(t, z_f, 'r-', t, z_v, 'b--');
+    xlabel('时间 (s)');
+    ylabel('位移 (m)');
+    legend('浮子位移 z_f', '振子位移 z_v');
+    title('初期位移随时间变化');
+    xlim([0, 30]); 
+    grid on;
+    
+    subplot(2, 2, 2);
+    plot(t, dz_f, 'r-', t, dz_v, 'b--');
+    xlabel('时间 (s)');
+    ylabel('速度 (m/s)');
+    legend('浮子速度 dz_f/dt', '振子速度 dz_v/dt');
+    title('初期速度随时间变化');
+    xlim([0, 30]); 
+    grid on;
+
+    subplot(2, 2, 3);
+    plot(t, z_f, 'r-', t, z_v, 'b--');
+    xlabel('时间 (s)');
+    ylabel('位移 (m)');
+    legend('浮子位移 z_f', '振子位移 z_v');
+    title('长期位移随时间变化');
+    xlim([0, 250]); 
+    grid on;
+    
+    subplot(2, 2, 4);
+    plot(t, dz_f, 'r-', t, dz_v, 'b--');
+    xlabel('时间 (s)');
+    ylabel('速度 (m/s)');
+    legend('浮子速度 dz_f/dt', '振子速度 dz_v/dt');
+    title('长期速度随时间变化');
+    xlim([0, 250]); 
+    grid on;
+
+% 计算波浪周期和40个周期的时间长度
+T = 2*pi/p.omega;  % 波浪周期
+total_time = 40*T;  % 40个周期的时间长度
+
+% 提取前40个周期内时间间隔为0.2s的数据
+t_40periods = 0:0.2:total_time;
+[~, idx] = unique(t);  % 确保时间点是唯一的
+z_f_40 = interp1(t(idx), z_f(idx), t_40periods);
+z_v_40 = interp1(t(idx), z_v(idx), t_40periods);
+dz_f_40 = interp1(t(idx), dz_f(idx), t_40periods);
+dz_v_40 = interp1(t(idx), dz_v(idx), t_40periods);
+
+% 输出前40个周期内时间间隔为0.2s的数据
+fprintf('前40个波浪周期内时间间隔为0.2s的数据:\n');
+fprintf('时间(s)\t浮子位移(m)\t振子位移(m)\t浮子速度(m/s)\t振子速度(m/s)\n');
+for i = 1:length(t_40periods)
+    fprintf('%.1f\t%.6f\t%.6f\t%.6f\t%.6f\n', ...
+            t_40periods(i), z_f_40(i), z_v_40(i), dz_f_40(i), dz_v_40(i));
+end
+
+% 输出特定时间点的数据
+specific_times = [10, 20, 40, 60, 100];
+fprintf('\n特定时间点的数据:\n');
+fprintf('时间(s)\t浮子位移(m)\t振子位移(m)\t浮子速度(m/s)\t振子速度(m/s)\n');
+for time = specific_times
+    % 找到最接近的时间点索引
+    [~, idx] = min(abs(t - time));
+    
+    fprintf('%.1f\t%.6f\t%.6f\t%.6f\t%.6f\n', ...
+            t(idx), z_f(idx), z_v(idx), dz_f(idx), dz_v(idx));
+end
+\end{lstlisting}
+
+
+\begin{lstlisting}[caption={question2\_1},label={code:21}]
+syms m_f m_a rho g S_c lambda_w1 k_1 lambda_1 m_v f omega t
+syms A1 A2 B1 B2
+
+% 稳态解假设
+zf = A1*cos(omega*t) + A2*sin(omega*t);
+zv = B1*cos(omega*t) + B2*sin(omega*t);
+
+% 计算导数
+dzf = diff(zf, t);
+dzv = diff(zv, t);
+d2zf = diff(zf, t, 2);
+d2zv = diff(zv, t, 2);
+
+eq1 = (m_f + m_a)*d2zf + rho*g*S_c*zf + lambda_w1*dzf - k_1*(zv - zf) - lambda_1*(dzv - dzf) - f*cos(omega*t);
+eq2 = m_v*d2zv + k_1*(zv - zf) + lambda_1*(dzv - dzf);
+
+% 展开方程
+eq1_expanded = expand(eq1);
+eq2_expanded = expand(eq2);
+
+% 提取 eq1_expanded 中的 cos(omega*t) 和 sin(omega*t) 系数
+[coeffs_eq1, terms_eq1] = coeffs(eq1_expanded, [cos(omega*t), sin(omega*t)]);
+C1 = 0;
+S1 = 0;
+for i = 1:length(terms_eq1)
+    if terms_eq1(i) == cos(omega*t)
+        C1 = coeffs_eq1(i);
+    elseif terms_eq1(i) == sin(omega*t)
+        S1 = coeffs_eq1(i);
+    end
+end
+eq1_cos = C1 == 0;
+eq1_sin = S1 == 0;
+
+% 提取 eq2_expanded 中的 cos(omega*t) 和 sin(omega*t) 系数
+[coeffs_eq2, terms_eq2] = coeffs(eq2_expanded, [cos(omega*t), sin(omega*t)]);
+C2 = 0;
+S2 = 0;
+for i = 1:length(terms_eq2)
+    if terms_eq2(i) == cos(omega*t)
+        C2 = coeffs_eq2(i);
+    elseif terms_eq2(i) == sin(omega*t)
+        S2 = coeffs_eq2(i);
+    end
+end
+eq2_cos = C2 == 0;
+eq2_sin = S2 == 0;
+
+% 解方程组
+sol = solve([eq1_cos, eq1_sin, eq2_cos, eq2_sin], [A1, A2, B1, B2]);
+
+% 显示解
+A_1 = simplify(sol.A1)
+A_2 = simplify(sol.A2)
+B_1 = simplify(sol.B1)
+B_2 = simplify(sol.B2)
+
+% 计算平均功率 P_avg
+P_avg = (lambda_1 * omega^2 / 2) * ((A_1 - B_1)^2 + (A_2 - B_2)^2);
+
+P_avg_subs = subs(P_avg, {S_c, f, g, k_1, lambda_w1, m_a, m_f, m_v, omega, rho}, ...
+    {pi, 4890, 9.8, 80000, 167.8395, 1165.992, 4866, 2433, 2.2143, 1025});
+P_avg_anal = simplify(P_avg_subs);
+disp(latex(P_avg_anal));
+
+%%解析解
+% 计算 P_avg 关于 lambda_1 的导数
+dP_avg = diff(P_avg_subs, lambda_1);
+
+% 求解 dP_avg = 0 的方程，找到极值点
+lambda_1_critical = solve(dP_avg == 0, lambda_1);
+
+% 过滤实数解（排除复数解）
+lambda_1_critical = lambda_1_critical(imag(lambda_1_critical) == 0);
+lambda_1_critical = real(lambda_1_critical);
+
+% 验证是否为最大值（二阶导数小于零）
+d2P_avg = diff(dP_avg, lambda_1);
+is_max = subs(d2P_avg, lambda_1, lambda_1_critical) < 0;
+
+% 提取有效的最大值点
+if any(is_max)
+    lambda_1_opt_sym = lambda_1_critical(is_max);
+    fprintf('通过求导得到的最优阻尼系数: %.6f\n', lambda_1_opt_sym);
+else
+    error('未找到最大值点');
+end
+P_avg_max_anal = subs(P_avg_anal, {lambda_1},{lambda_1_opt_sym}) ;
+fprintf('通过求导得到的最大平均功率: %.6f\n', P_avg_max_anal);
+
+%%数值解
+P_avg_func = matlabFunction(P_avg_subs, 'Vars', lambda_1);
+% 定义优化函数
+neg_P_avg = @(lambda_1) -P_avg_func(lambda_1);
+
+% 初始猜测值
+lambda_1_guess = 35000;
+
+options = optimset('Display', 'iter','Algorithm', 'quasi-newton');
+[lambda_1_opt, neg_P_opt] = fminunc(neg_P_avg, lambda_1_guess, options);
+fprintf('最优阻尼系数: %.6f\n', lambda_1_opt);
+P_avg_max = -neg_P_opt;
+fprintf('最大平均功率: %.6f\n', P_avg_max);
+
+% 绘制 P_avg 随 lambda_1 的变化曲线
+lambda_1_values = linspace(0, 100000, 10000);
+P_avg_values = arrayfun(P_avg_func, lambda_1_values);
+
+figure;
+plot(lambda_1_values, P_avg_values, 'LineWidth', 2);
+hold on;
+plot(lambda_1_opt, P_avg_max, 'ro', 'MarkerSize', 10);
+hold on;
+plot(lambda_1_opt_sym, P_avg_max_anal, 'rx', 'MarkerSize', 10);
+xlabel('\lambda_1');
+ylabel('平均功率');
+title('平均功率随阻尼系数的变化');
+grid on;
+% 数值解最大值点（红色圆圈）
+h1 = plot(lambda_1_opt, P_avg_max, 'ro', 'MarkerSize', 10);
+% 解析解最大值点（红色叉号）
+h2 = plot(double(lambda_1_opt_sym), double(P_avg_max_anal), 'rx', 'MarkerSize', 10);
+legend_text1 = ['数值解最大值点: \lambda_1=', num2str(lambda_1_opt, '%.6f'), ', P=', num2str(P_avg_max, '%.6f')];
+legend_text2 = ['解析解最大值点: \lambda_1=', num2str(double(lambda_1_opt_sym), '%.6f'), ', P=', num2str(double(P_avg_max_anal), '%.6f')];
+
+% 添加图例
+legend([h1, h2], {legend_text1, legend_text2}, 'Interpreter', 'tex');
+xlim([min(lambda_1_values), max(lambda_1_values)]);
+ylim([min(P_avg_values), max(P_avg_values)*1.05]);
+\end{lstlisting}
+
+\begin{lstlisting}[caption={question2\_2},label={code:22}]
+    % 生成初始点
+    lambda2_grid = linspace(0, 1e5, 20);
+    alpha_grid = linspace(0, 1, 5);
+    [lambda2_mesh, alpha_mesh] = meshgrid(lambda2_grid, alpha_grid);
+    initial_points = [lambda2_mesh(:), alpha_mesh(:)];
+    
+    % 并行优化
+    num_points = size(initial_points, 1);
+    results = cell(num_points, 1);
+    
+    parfor i = 1:num_points
+        params0 = initial_points(i, :);
+        
+        [opt_params, neg_power, ~, ~, ~, ~, ~] = fmincon(@objfun, params0, [], [], [], [], ...
+                                          [0, 0], [1e5, 1], [], ...
+                                          optimoptions('fmincon', 'Display', 'off'));
+        
+        % 计算实际平均功率(非负值)
+        avg_power = -neg_power;
+        
+        results{i} = struct(...
+            'initial_params', params0, ...
+            'lambda2', opt_params(1), ...
+            'alpha', opt_params(2), ...
+            'avg_power', avg_power, ...
+            'max_power', avg_power); % 保持向后兼容
+    end
+    % 输出每个点的参数变化
+    fprintf('%-10s %-10s %-10s %-10s %-15s %-15s\n', '初始λ2', '初始α', '优化λ2', '优化α', 'λ2变化', 'α变化');
+    for i = 1:num_points
+        init_lambda2 = results{i}.initial_params(1);
+        init_alpha = results{i}.initial_params(2);
+        opt_lambda2 = results{i}.lambda2;
+        opt_alpha = results{i}.alpha;
+        
+        delta_lambda2 = opt_lambda2 - init_lambda2;
+        delta_alpha = opt_alpha - init_alpha;
+        
+        fprintf('%-10.2f %-10.2f %-10.2f %-10.2f %-+15.2f %-+15.2f\n', ...
+                init_lambda2, init_alpha, opt_lambda2, opt_alpha, ...
+                delta_lambda2, delta_alpha);
+    end
+    % 提取所有优化结果用于绘图
+    lambda2_values = cellfun(@(x) x.lambda2, results);
+    alpha_values = cellfun(@(x) x.alpha, results);
+    power_values = cellfun(@(x) x.avg_power, results);
+
+    % 提取全局最优
+    [max_power, idx] = max(power_values);
+    best_result = results{idx};
+    
+    fprintf('最优参数: lambda2 = %.6f, alpha = %.6f\n', best_result.lambda2, best_result.alpha);
+    fprintf('最大平均功率 = %.6f\n', max_power);
+    % 创建三维散点图
+    figure;
+    scatter3(lambda2_values, alpha_values, power_values,20,power_values, 'filled');
+    hold on; 
+    % 绘制最优解点（用红色五角星标记）
+    h = scatter3(best_result.lambda2, best_result.alpha, max_power, 300, 'rp', 'LineWidth', 3);
+
+    text_str = sprintf('(\\lambda_2 =%.6f, \\alpha =%.6f, 平均功率 =%.6f)', best_result.lambda2, best_result.alpha, max_power);
+    text(best_result.lambda2,best_result.alpha,max_power, text_str, ...
+        'VerticalAlignment', 'bottom', 'HorizontalAlignment', 'right', ...
+        'FontSize', 10, 'Color', 'k');
+    xlabel('\lambda_2');
+    ylabel('\alpha');
+    zlabel('平均功率');
+    title('局部最优点的参数取值和平均功率');
+    grid on;
+
+
+
+function neg_avg_power = objfun(params)
+    lambda2 = params(1);
+    alpha = params(2);
+    
+    % 固定参数
+    mf = 4866; ma = 1165.992; mv = 2433;
+    k1 = 80000; lambda_w1 = 167.8395;
+    rho = 1025; g = 9.8; Sc = pi;
+    omega = 2.2143; f = 4890;
+%     Ti = 200; T = 2.837549251311740;
+    
+    % 解 ODE
+    tspan = [0, 202.837549251311740];
+    y0 = [0; 0; 0; 0];
+    
+    odefun = @(t, y) [
+        y(2);
+        (-rho*g*Sc*y(1) - lambda_w1*y(2) + k1*(y(3)-y(1)) ...
+            + lambda2*(y(4)-y(2))*abs(y(4)-y(2))^alpha + f*cos(omega*t)) / (mf + ma);
+        y(4);
+        (-k1*(y(3)-y(1)) - lambda2*(y(4)-y(2))*abs(y(4)-y(2))^alpha) / mv
+    ];
+    
+    sol = ode45(odefun, tspan, y0);
+    
+    % 计算积分
+    t_eval = linspace(200, 202.837549251311740, 1000);
+    y_eval = deval(sol, t_eval);
+    dz = y_eval(4,:) - y_eval(2,:);
+    p = lambda2 * abs(dz).^(2 + alpha);
+    neg_avg_power = -trapz(t_eval, p)/2.837549251311740;
+end
+\end{lstlisting}
+
+\begin{lstlisting}[caption={question2\_2\_1},label={code:23}]
+    % 生成初始点
+    lambda2_grid = linspace(0, 1e5, 2000);
+    alpha_grid = linspace(0, 1, 20);
+    [lambda2_mesh, alpha_mesh] = meshgrid(lambda2_grid, alpha_grid);
+    initial_points = [lambda2_mesh(:), alpha_mesh(:)];
+    
+    % 并行优化
+    num_points = size(initial_points, 1);
+    results = cell(num_points, 1);
+    
+    parfor i = 1:num_points
+        params0 = initial_points(i, :);
+        
+        [opt_params, neg_power, ~, ~, ~, ~, ~] = fmincon(@objfun, params0, [], [], [], [], ...
+                                          [0, 0], [1e5, 1], [], ...
+                                          optimoptions('fmincon', 'Display', 'off'));
+        
+        % 计算实际平均功率(非负值)
+        avg_power = -neg_power;
+        
+        results{i} = struct(...
+            'initial_params', params0, ...
+            'lambda2', opt_params(1), ...
+            'alpha', opt_params(2), ...
+            'avg_power', avg_power, ...
+            'max_power', avg_power); % 保持向后兼容
+    end
+    
+    % 提取所有优化结果用于绘图
+    lambda2_values = cellfun(@(x) x.lambda2, results);
+    alpha_values = cellfun(@(x) x.alpha, results);
+    power_values = cellfun(@(x) x.avg_power, results);
+  
+    % 提取全局最优
+    [max_power, idx] = max(power_values);
+    best_result = results{idx};
+    
+    fprintf('最优参数: lambda2 = %.6f, alpha = %.6f\n', best_result.lambda2, best_result.alpha);
+    fprintf('最大平均功率 = %.6f\n', max_power);
+    % 创建三维散点图
+    figure;
+    scatter3(lambda2_values, alpha_values, power_values,10,power_values, 'filled');
+    hold on; 
+    % 绘制最优解点（用红色五角星标记）
+    h = scatter3(best_result.lambda2, best_result.alpha, max_power, 300, 'rp', 'LineWidth', 3);
+
+    text_str = sprintf('(\\lambda_2 =%.6f, \\alpha =%.6f, 平均功率 =%.6f)', best_result.lambda2, best_result.alpha, max_power);
+    text(best_result.lambda2,best_result.alpha,max_power, text_str, ...
+        'VerticalAlignment', 'bottom', 'HorizontalAlignment', 'right', ...
+        'FontSize', 10, 'Color', 'k');
+    xlabel('\lambda_2');
+    ylabel('\alpha');
+    zlabel('平均功率');
+    title('局部最优点的参数取值和平均功率');
+    grid on;
+%       %使用 griddata 生成平滑曲面
+%         [X, Y] = meshgrid(linspace(min(lambda2_values), max(lambda2_values)), linspace(min(alpha_values), max(alpha_values)));
+%         Z = griddata(lambda2_values, alpha_values, power_values, X, Y);
+%         hold on;
+%         surf(X, Y, Z, 'FaceAlpha', 0.5, 'EdgeColor', 'none');
+
+
+function neg_avg_power = objfun(params)
+    lambda2 = params(1);
+    alpha = params(2);
+    
+    % 固定参数
+    mf = 4866; ma = 1165.992; mv = 2433;
+    k1 = 80000; lambda_w1 = 167.8395;
+    rho = 1025; g = 9.8; Sc = pi;
+    omega = 2.2143; f = 4890;
+%     Ti = 200; T = 2.837549251311740;
+    
+    % 解 ODE
+    tspan = [0, 202.837549251311740];
+    y0 = [0; 0; 0; 0];
+    
+    odefun = @(t, y) [
+        y(2);
+        (-rho*g*Sc*y(1) - lambda_w1*y(2) + k1*(y(3)-y(1)) ...
+            + lambda2*(y(4)-y(2))*abs(y(4)-y(2))^alpha + f*cos(omega*t)) / (mf + ma);
+        y(4);
+        (-k1*(y(3)-y(1)) - lambda2*(y(4)-y(2))*abs(y(4)-y(2))^alpha) / mv
+    ];
+    
+    sol = ode45(odefun, tspan, y0);
+    
+    % 计算积分
+    t_eval = linspace(200, 202.837549251311740, 1000);
+    y_eval = deval(sol, t_eval);
+    dz = y_eval(4,:) - y_eval(2,:);
+    p = lambda2 * abs(dz).^(2 + alpha);
+    neg_avg_power = -trapz(t_eval, p)/2.837549251311740;
+end
+\end{lstlisting}
+
+
+
+%  ↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑ 正文部分
+\ifx\allfiles\undefined
+\end{document}
+\fi

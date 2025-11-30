@@ -1,0 +1,221 @@
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amsmath}   % 数学公式
+\usepackage{amsthm}    % 定理环境
+\usepackage{amssymb}   % 更多公式符号
+\usepackage{graphicx}  
+\usepackage{wrapfig}   % 插图
+\usepackage{mathrsfs}  % 数学字体
+\usepackage{physics}   % 物理符号
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable} % 支持跨页表格
+\usepackage{array}     % 增强表格功能
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{tikz}
+\usepackage{subcaption} % 用于子图排版
+\usetikzlibrary{shapes,arrows,positioning,calc}
+\usepackage{enumitem}  % 列表
+\usepackage{geometry}  % 页面调整
+\usepackage{ragged2e}
+\usepackage{unicode-math}
+\usepackage{listings} %matlab代码
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[hidelinks,
+colorlinks=true,
+allcolors=blue,
+pdfstartview=Fit,
+breaklinks=true]{hyperref}
+\usepackage{float}
+
+\tikzset{
+    block/.style = {rectangle, draw, text width=10em, text centered, minimum height=4em, rounded corners},
+    line/.style = {draw, -latex'},
+    cloud/.style = {draw, ellipse, minimum height=3em},
+    decision/.style = {diamond, draw, aspect=2, text width=5em, text centered},
+    note/.style = {rectangle, draw=none, text width=6em}
+}
+
+% 重定义算法中的中文标签
+% \floatname{algorithm}{算法}
+\renewcommand{\algorithmicrequire}{\textbf{输入:}}
+\renewcommand{\algorithmicensure}{\textbf{输出:}}
+
+\usepackage{caption}
+\captionsetup[figure]{labelsep=space}
+\captionsetup[table]{labelsep=space}
+
+\allowdisplaybreaks % 允许公式跨页换行
+%允许算法跨页换行
+\makeatletter
+\newenvironment{breakablealgorithm}
+  {% \begin{breakablealgorithm}
+  \refstepcounter{algorithm}% New algorithm
+   \begin{center}
+     \hrule height.8pt depth0pt \kern2pt% \@fs@pre for \@fs@ruled
+     \renewcommand{\caption}[2][\relax]{% Make a new \caption
+       {\raggedright\textbf{\ALG@name~\thealgorithm} ##2\par}%
+       \ifx\relax##1\relax % #1 is \relax
+         \addcontentsline{loa}{algorithm}{\protect\numberline{\thealgorithm}##2}%
+       \else % #1 is not \relax
+         \addcontentsline{loa}{algorithm}{\protect\numberline{\thealgorithm}##1}%
+       \fi
+       \kern2pt\hrule\kern2pt
+     }
+  }{% \end{breakablealgorithm}
+     \kern2pt\hrule\relax% \@fs@post for \@fs@ruled
+   \end{center}
+  }
+\makeatother
+
+\lstset{
+    breaklines=true,
+    language=Matlab,
+    showstringspaces=false,
+    basicstyle=\scriptsize\ttfamily,  % 基本样式设为等宽正体
+    commentstyle=\ttfamily\color{green!50!black}, % 注释使用正体+绿色
+    keywordstyle=\color{blue},        % 关键字样式
+    stringstyle=\color{purple},       % 字符串样式
+    numbers=left,                     % 显示行号
+    numbersep=5pt,                    % 行号与代码间距
+    numberstyle=\ttfamily\scriptsize\color{black}, % 行号正体
+    aboveskip=0pt,                    % 减小上方间距
+    belowskip=0pt,                    % 减小下方间距
+    lineskip=-1pt,                    % 减小行距
+    columns=fixed,                    % 固定字符宽度
+    literate=                         % 确保数字和注释符号使用正体
+      {0}{{\ttfamily 0}}1
+      {1}{{\ttfamily 1}}1
+      {2}{{\ttfamily 2}}1
+      {3}{{\ttfamily 3}}1
+      {4}{{\ttfamily 4}}1
+      {5}{{\ttfamily 5}}1
+      {6}{{\ttfamily 6}}1
+      {7}{{\ttfamily 7}}1
+      {8}{{\ttfamily 8}}1
+      {9}{{\ttfamily 9}}1
+}
+\renewcommand{\lstlistingname}{代码}
+
+\captionsetup{hypcap=false} % 禁用 hypcap 功能，消除\captionof 的警告
+
+\bibliography{bib} % 替换为你的 .bib 文件名
+
+\graphicspath{ {flg/},{../flg/}, {config/}, {../config/} }  % 配置图形文件检索目录
+\linespread{1.2} % 行高
+
+% 页码设置
+\geometry{top=25mm,bottom=25mm,left=25mm,right=25mm}
+
+% 设置列表环境的上下间距
+\setenumerate[1]{itemsep=5pt,partopsep=0pt,parsep=\parskip,topsep=5pt}
+\setitemize[1]{itemsep=5pt,partopsep=0pt,parsep=\parskip,topsep=5pt}
+\setdescription{itemsep=5pt,partopsep=0pt,parsep=\parskip,topsep=5pt}
+
+% 调整章节标题格式
+\ctexset{
+    chapter = {
+        format      = \huge\bfseries\centering,  % 字体大小 + 加粗 + 居中
+        name={,、},
+		break = {}, 
+		beforeskip = 20pt,                       % 标题前的垂直间距
+        afterskip  = 20pt                        % 标题后的垂直间距
+    },
+    section = {
+        format     = \Large\bfseries\centering 
+    },
+    subsubsection= {
+        format     = \large\bfseries\raggedright, % 字体大小 + 加粗 + 左对齐
+    }
+}
+
+% ########## 定理环境 start ####################################
+\theoremstyle{definition}
+\newtheorem{defn}{\indent 定义}[section]
+
+\newtheorem{add}{\indent 补充}[section]
+
+\newtheorem{lemma}{\indent 引理}[section]    % 引理 定理 推论 准则 共用一个编号计数
+\newtheorem{thm}[lemma]{\indent 定理}
+\newtheorem{corollary}[lemma]{\indent 推论}
+\newtheorem{criterion}[lemma]{\indent 准则}
+\newtheorem{law}[lemma]{\indent 定律}
+\newtheorem{principle}[lemma]{\indent 原理}
+
+\newtheorem{proposition}{\indent 命题}[section]
+\newtheorem{example}{\indent \color{SeaGreen}{例}}[section] % 绿色文字的 例 ，不需要就去除\color{SeaGreen}{}
+\newtheorem*{zhu}{\indent \textcolor{b1}{注}}
+\newtheorem*{explain}{\indent \textcolor{g1}{解释}}
+
+
+% 两种方式定义中文的 证明 和 解 的环境：
+% 缺点：\qedhere 命令将会失效
+\renewenvironment{proof}{\par\textbf{证明:}\;}{\qed\par}
+\newenvironment{solution}{\par{\textbf{解:}}\;}{\qed\par}
+\newenvironment{yzh}{\par{\textbf{已知:}}\;}{}
+\newenvironment{tui}{\par{\textbf{推导:}}\;}{\qed\par}
+
+% ######### 定理环境 end  #####################################
+
+% ↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓ 以下是自定义的命令  ↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+% 自定义 abstract 环境
+\newenvironment{abstract}
+  {\justifying\section*{摘要}\itshape}
+  {\par}
+
+\newlist{stepnum}{enumerate}{2}      % 支持2级嵌套
+\setlist[stepnum,1]{
+    label=步骤\arabic*\;:,             % 一级标签：步骤1.
+    leftmargin=*,                    % 对齐一级标签
+}
+\setlist[stepnum,2]{
+    label=步骤\arabic{stepnumi}.\arabic*\;:,  % 二级标签：步骤1.1
+    leftmargin=2em,                  % 缩进二级标签
+}
+
+% 用于调整表格的高度  使用 \hline\xrowht{25pt}
+\newcommand{\xrowht}[2][0]{\addstackgap[.5\dimexpr#2\relax]{\vphantom{#1}}}
+
+% 表格环境内长内容换行
+\newcommand{\tabincell}[2]{\begin{tabular}{@{}#1@{}}#2\end{tabular}}
+
+% 使用\linespread{1.5} 之后 cases 环境的行高也会改变，重新定义一个 ca 环境可以自动控制 cases 环境行高
+\newenvironment{ca}[1][1]{\linespread{#1} \selectfont \begin{cases}}{\end{cases}}
+% 和上面一样
+\newenvironment{vx}[1][1]{\linespread{#1} \selectfont \begin{vmatrix}}{\end{vmatrix}}
+
+\def\d{\textup{d}} % 直立体 d 用于微分符号 dx
+\def\R{\mathbb{R}} % 实数域
+%\newcommand{\bs}[1]{\boldsymbol{#1}}    % 加粗，常用于向量
+%\newcommand{\ora}[1]{\overrightarrow{#1}} % 向量
+
+% 数学 平行 符号
+\newcommand{\pll}{\kern 0.56em/\kern -0.8em /\kern 0.56em}
+\newcommand{\pa}{\partial}
+\newcommand{\vvec}{\overset{\rightharpoonup\!\!\!\! \rightharpoonup}}
+% 中文平行 parallel
+\newcommand*\zhparallel{%
+  \mathrel{\text{\tikz[baseline,line cap=round] \draw (0em,-0.3ex) -- (.4em,1.7ex) (.2em,-0.3ex) -- (.6em,1.7ex);}}%
+}
+\newcommand{\X}{\mathtt{X}}
+\newcommand{\mT}{\raisebox{0.1ex}{$\scriptstyle -T$}} % 调整高度为 0.1ex
+\newcommand{\lmT}{\raisebox{-0.85ex}{$\scriptstyle -T$}} % 调整高度为 -0.85ex
+\newcommand{\mone}{\raisebox{0.1ex}{$\scriptstyle -1$}} % 调整高度为 0.1ex
+\newcommand{\lmone}{\raisebox{-0.85ex}{$\scriptstyle -1$}} % 调整高度为 -0.85ex
+\newcommand{\vsup}[1]{\raisebox{-0.1ex}{$\scriptstyle #1$}}
+\newcommand{\lsup}[1]{\raisebox{-0.85ex}{$\scriptstyle #1$}}
+\newcommand{\mathminus}{\!\!-\!\!} % 数学环境连字符
+
+%颜色
+\definecolor{b1}{RGB}{0,191,255}    %deep sky blue
+\definecolor{g1}{RGB}{120,163,85}    %柳色
+
+
+
+
+% 定义双曲函数及其反函数
+\DeclareMathOperator{\arsh}{arsinh} % 反双曲正弦
+\DeclareMathOperator{\arch}{arcosh} % 反双曲余弦
+\DeclareMathOperator{\arth}{artanh} % 反双曲正切
+\DeclareMathOperator{\arcoth}{arcoth} % 反双曲余切
